@@ -1,64 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>🌸 Flower Identifier</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f7f8fa;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 30px;
-    }
-    h1 {
-      color: #333;
-    }
-    form {
-      margin: 20px 0;
-      padding: 20px;
-      border: 2px dashed #888;
-      background: white;
-      border-radius: 10px;
-    }
-    input[type="file"] {
-      margin: 10px 0;
-    }
-    button {
-      background-color: #4CAF50;
-      color: white;
-      padding: 10px 15px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    img {
-      margin-top: 20px;
-      width: 300px;
-      border-radius: 10px;
-    }
-    .result {
-      margin-top: 15px;
-      font-size: 18px;
-      color: #222;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Recognition System | CNN</title>
+    <!-- Importing a professional font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --accent: #4caf50;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .header p {
+            font-weight: 300;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        /* Re-styling the dashed box from image_f197fb.png */
+        .drop-zone {
+            border: 2px dashed #bdc3c7;
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .drop-zone:hover {
+            border-color: var(--accent);
+            background: #f1f8e9;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1b5e20;
+            transform: translateY(-1px);
+        }
+
+        .output-card {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .result-img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .stat-item b {
+            display: block;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+    </style>
 </head>
 <body>
-  <h1>🌸 Flower Identifier</h1>
 
-  <form action="/" method="POST" enctype="multipart/form-data">
-    <input type="file" name="file" accept="image/*" required><br>
-    <button type="submit">Identify Flower</button>
-  </form>
+<div class="container">
+    <div class="header">
+        <h1>NatureID</h1>
+        <p>Convolutional Neural Network Classifier</p>
+    </div>
 
-  {% if uploaded_image %}
-  <img src="{{ uploaded_image }}" alt="Uploaded Image">
-  <div class="result">
-    <p><b>Prediction:</b> {{ label }}</p>
-    <p><b>Confidence:</b> {{ confidence }}</p>
-  </div>
-  {% endif %}
+    <form action="/" method="POST" enctype="multipart/form-data">
+        <div class="drop-zone">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Analyze Image</button>
+        </div>
+    </form>
+
+    {% if uploaded_image %}
+    <div class="output-card">
+        <img src="{{ uploaded_image }}" alt="Classification Target" class="result-img">
+        <div class="stats">
+            <div class="stat-item">
+                <span>Species</span>
+                <b>{{ label }}</b>
+            </div>
+            <div class="stat-item">
+                <span>Confidence</span>
+                <b>{{ confidence }}</b>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
 </body>
 </html>
